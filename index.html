@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade — Dono de Página</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --border: #1e1e2e;
+      --accent: #f5c842;
+      --accent2: #e8a020;
+      --text: #e8e8f0;
+      --muted: #7a7a9a;
+      --radius: 12px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* Background grain */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #0a0a0f;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: 'Sora', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(245, 200, 66, 0.1);
+      border: 1px solid rgba(245, 200, 66, 0.2);
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 56px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .subtitle strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    section {
+      margin-bottom: 48px;
+    }
+
+    h2 {
+      font-family: 'Sora', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: '';
+      display: block;
+      width: 3px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    p {
+      color: #b0b0c8;
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 12px;
+    }
+
+    ul li {
+      color: #b0b0c8;
+      font-size: 15px;
+      padding: 6px 0 6px 20px;
+      position: relative;
+    }
+
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-top: 8px;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .contact-line span {
+      color: var(--text);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      main { padding: 40px 20px 80px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-badge">DP</div>
+    <span class="logo-text">Dono de Página</span>
+  </div>
+</header>
+
+<main>
+  <div class="page-label">Legal</div>
+  <h1>Política de Privacidade</h1>
+  <p class="subtitle">
+    Última atualização: <strong>março de 2026</strong> &nbsp;·&nbsp;
+    Aplicável ao uso da API de Marketing da Meta vinculada à conta de anúncios da plataforma Dono de Página.
+  </p>
+
+  <section>
+    <h2>1. Quem somos</h2>
+    <p>
+      Esta aplicação é operada pelo responsável pela conta de anúncios da plataforma <strong>Dono de Página</strong>
+      e utiliza a API de Marketing da Meta para gerenciar campanhas publicitárias no Facebook e Instagram.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Quais dados coletamos</h2>
+    <p>Esta aplicação acessa, exclusivamente através da API da Meta, as seguintes informações:</p>
+    <ul>
+      <li>Dados de campanhas, conjuntos de anúncios e anúncios da conta vinculada</li>
+      <li>Métricas de desempenho de anúncios (impressões, cliques, conversões)</li>
+      <li>Identificadores de conta de anúncios e páginas do Facebook</li>
+      <li>Criativos (imagens e vídeos) enviados para veiculação</li>
+    </ul>
+    <p>
+      Não coletamos dados pessoais de usuários finais que visualizam ou interagem com os anúncios.
+    </p>
+  </section>
+
+  <section>
+    <h2>3. Como usamos os dados</h2>
+    <p>Os dados acessados são utilizados exclusivamente para:</p>
+    <ul>
+      <li>Criar e gerenciar anúncios no Meta Ads Manager</li>
+      <li>Fazer upload de criativos publicitários</li>
+      <li>Automatizar a estrutura de campanhas conforme configurado pelo operador</li>
+    </ul>
+    <p>
+      Os dados não são compartilhados com terceiros, vendidos ou utilizados para qualquer finalidade além da gestão de anúncios descrita acima.
+    </p>
+  </section>
+
+  <section>
+    <h2>4. Armazenamento e segurança</h2>
+    <p>
+      Os tokens de acesso e identificadores de conta são utilizados localmente pelo operador e não são armazenados em servidores externos.
+      Todas as comunicações com a API da Meta utilizam conexão criptografada (HTTPS).
+    </p>
+    <p>
+      O operador é responsável por manter a confidencialidade dos tokens de acesso gerados.
+    </p>
+  </section>
+
+  <section>
+    <h2>5. Retenção de dados</h2>
+    <p>
+      Esta aplicação não mantém banco de dados próprio. Os dados de campanhas e anúncios residem
+      exclusivamente na plataforma da Meta e estão sujeitos à política de privacidade da Meta Platforms, Inc.
+    </p>
+  </section>
+
+  <section>
+    <h2>6. Seus direitos</h2>
+    <p>O operador da conta pode, a qualquer momento:</p>
+    <ul>
+      <li>Revogar o acesso da aplicação nas configurações do Business Manager</li>
+      <li>Solicitar a exclusão de criativos subidos via API diretamente no Ads Manager</li>
+      <li>Desconectar o app em <strong>facebook.com/settings → Apps e sites</strong></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>7. Uso da API da Meta</h2>
+    <p>
+      Esta aplicação utiliza a API de Marketing da Meta em conformidade com os
+      <a href="https://developers.facebook.com/terms" style="color: var(--accent); text-decoration: none;">Termos de Serviço para Desenvolvedores da Meta</a>
+      e a <a href="https://www.facebook.com/policy.php" style="color: var(--accent); text-decoration: none;">Política de Dados da Meta</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>8. Contato</h2>
+    <div class="card">
+      <div class="contact-line"><div class="dot"></div> Plataforma: <span>Dono de Página</span></div>
+      <div class="contact-line"><div class="dot"></div> Site: <span>donodepagina.com</span></div>
+      <div class="contact-line"><div class="dot"></div> Dúvidas sobre privacidade: <span>contato@donodepagina.com</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Dono de Página · Todos os direitos reservados
+</footer>
+
+</body>
+</html>
